@@ -9,6 +9,7 @@ import { loadKeywordTree } from './useOrganizeStore';
 import { useSettingsStore } from './useSettingsStore';
 import { useUIStore } from './useUIStore';
 import { describePill } from '../utils/libraryFilter';
+import { conditionQuery } from '../utils/smartRules';
 
 const LIBRARY_VIEW_PREFIX = 'library:';
 const PATHS_VIEW_PREFIX = 'paths:';
@@ -261,7 +262,8 @@ export const refreshLibrary = (...kinds: Array<LibraryChangedEvent['what']>) => 
 
 export const loadNavigator = () => Promise.all([loadRoots(), loadCounts(), loadKeywordTree(), loadAlbums()]);
 
-export const keywordChip = (path: string[]) => `kw:${path.join('/')}`;
+export const keywordChip = (path: string[]) =>
+  conditionQuery({ kind: 'rule', id: '', field: 'kw', op: 'contains', value: path.join('/'), value2: '' });
 
 const browseLibrary = (criteria: Partial<SearchCriteria>) => {
   const { activeAlbumId, setSearchCriteria } = useLibraryStore.getState();
